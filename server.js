@@ -15,6 +15,8 @@ mongoose
   .then(() => console.log("Connected to MongoDB"))
   .catch((error) => console.error("MongoDB connection error:", error));
 
+console.log("SECRET:", process.env.JWT_SECRET);
+
 app.get("/api/professionals", async (req, res) => {
   try {
     const professionals = await Professional.find();
@@ -101,6 +103,10 @@ app.delete("/api/professionals/:id", async (req, res) => {
     res.status(500).json({ message: error.message || "Something went wrong" });
   }
 });
+
+const authcontroller = require("./controller/authcontroller");
+app.post("/api/register", authcontroller.register);
+app.post("/api/login", authcontroller.login);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
